@@ -1,0 +1,8 @@
+# Local credentials, hardware configuration, recordings and build outputs
+.env
+vibe/firmware/sticks3/include/vibe_stick_secrets.h
+data/
+.build/
+__pycache__/
+*.py[cod]
+.DS_Store

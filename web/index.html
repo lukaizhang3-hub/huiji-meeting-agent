@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#182627">
+  <title>会记 · 会议工作台</title>
+  <link rel="stylesheet" href="./style.css">
+  <script src="./app.js" defer></script>
+</head>
+<body>
+  <div class="app">
+    <aside class="sidebar">
+      <header class="brand">
+        <span class="brand-icon" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+        <span>会记</span>
+        <button id="menu-toggle" class="mobile-button" aria-controls="side-content" aria-expanded="false">会议库</button>
+      </header>
+      <div id="side-content">
+        <button class="create side-create" data-action="new"><span aria-hidden="true">＋</span> 新建会议</button>
+        <button class="simulation-link" data-action="simulation"><span aria-hidden="true">✳</span> 多人会议模拟 <small>体验</small></button>
+        <div class="library-label"><span>会议库</span><span id="meeting-count">0</span></div>
+        <nav id="library" aria-label="会议列表"></nav>
+        <div class="side-bottom">
+          <button id="sample-link" class="sample-link" data-action="sample"><span aria-hidden="true">▤</span> 示例会议</button>
+          <div class="device">
+            <span class="device-icon" aria-hidden="true"><i></i></span>
+            <div><strong>M5StickS3</strong><small id="device-text">正在检查设备</small></div>
+            <span id="device-led" class="led"></span>
+          </div>
+        </div>
+      </div>
+    </aside>
+    <main>
+      <header class="topbar">
+        <div class="crumb"><i class="grid-icon" aria-hidden="true"></i>会议工作台</div>
+        <time id="today"></time>
+      </header>
+      <p id="notice" role="status" hidden></p>
+      <div id="main-content"></div>
+    </main>
+  </div>
+  <dialog id="new-dialog">
+    <form id="new-form">
+      <div class="dialog-heading"><h2>新建会议</h2><button type="button" class="icon-button" data-action="cancel-new" aria-label="关闭">×</button></div>
+      <label for="meeting-title">会议名称</label>
+      <input id="meeting-title" name="title" required maxlength="100" autocomplete="off" placeholder="例如：产品讨论会">
+      <p class="muted">开会前请告知参会者将记录讨论。创建后可从 StickS3 接收录音。</p>
+      <p class="form-error" id="new-error" role="alert"></p>
+      <div class="dialog-footer"><button type="button" class="quiet" data-action="cancel-new">取消</button><button class="create" id="create-submit">创建会议</button></div>
+    </form>
+  </dialog>
+  <noscript>请启用 JavaScript 以使用会议工作台。</noscript>
+</body>
+</html>
